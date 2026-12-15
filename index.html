@@ -13,7 +13,7 @@ body{margin:0;background:#fff;color:#111;font:16px/1.5 Figtree,system-ui,sans-se
 .wrap{max-width:460px;margin:auto;padding:22px 18px 40px}
 .brand{text-align:center;margin-bottom:20px}
 .brand small{font-weight:700;font-size:12px;letter-spacing:.02em}
-h1,h2{font-family:"Archivo Black",Impact,sans-serif;font-weight:400;line-height:1.05;margin:0}
+h1,h2,h3{font-family:"Archivo Black",Impact,sans-serif;font-weight:400;line-height:1.05;margin:0}
 .brand h1{font-size:34px}
 h2{font-size:28px;margin:4px 0 12px}
 p{margin:0 0 12px}
@@ -22,20 +22,45 @@ p{margin:0 0 12px}
 button{font:inherit;font-weight:700;width:100%;min-height:50px;border-radius:14px;border:2.5px solid #111;background:#111;color:#fff;cursor:pointer;margin-top:10px;padding:10px 16px}
 button.alt{background:#fff;color:#111}
 button:disabled{opacity:.5}
-button:focus-visible,input:focus-visible{outline:3px solid #f2b134;outline-offset:2px}
+button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid #f2b134;outline-offset:2px}
 label{display:grid;gap:5px;font-weight:600;font-size:15px;margin-bottom:12px}
-input{font:inherit;font-size:16px;width:100%;padding:12px;border:2px solid #bbb;border-radius:12px;background:#fff;color:#111}
+input,textarea{font:inherit;font-size:16px;width:100%;padding:12px;border:2px solid #bbb;border-radius:12px;background:#fff;color:#111}
 .tick{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:14px}
 .tick input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:#111}
 .err{color:#c8261b;font-weight:600;min-height:1.4em;margin:0}
 .code{font:700 30px/1.1 ui-monospace,Menlo,monospace;letter-spacing:.05em;border:3px dashed #111;border-radius:14px;padding:14px;text-align:center;margin:12px 0;background:#fff7e0;overflow-wrap:anywhere}
 .mute{color:#555;font-size:14px}
-.menu h3{font-family:"Archivo Black",sans-serif;font-weight:400;font-size:20px;margin:22px 0 6px;display:flex;align-items:center;gap:10px}
-.menu h3:after{content:"";flex:1;height:2px;background:#111}
-.row{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid #eee}
-.row b{font-size:17px}.row span{color:#555;font-size:14px;display:block}
-.row .p{font-weight:700;white-space:nowrap}
 [hidden]{display:none!important}
+/* ordering */
+.tabs{display:flex;gap:8px;margin-bottom:12px}
+.tabs button{margin:0;min-height:42px;font-size:15px;background:#fff;color:#111}
+.tabs button.on{background:#111;color:#fff}
+.msgs{display:flex;flex-direction:column;gap:10px;margin-bottom:10px}
+.m{max-width:90%;padding:10px 14px;border-radius:16px;font-size:15px}
+.m.u{align-self:flex-end;background:#111;color:#fff;border-bottom-right-radius:4px}
+.m.a{align-self:flex-start;background:#f3f1ee;border-bottom-left-radius:4px}
+.dish{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#fff;border:2px solid #111;border-radius:14px;padding:10px 12px;margin-top:8px}
+.dish b{display:block;font-size:15px;line-height:1.25}
+.dish small{color:#555;font-size:13px}
+.dish button{width:auto;margin:0;min-height:42px;padding:6px 14px;font-size:14px;flex:none}
+.dish button.in{background:#1f7a4d;border-color:#1f7a4d}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}
+.chips button{width:auto;flex:none;margin:0;min-height:38px;padding:5px 12px;font-size:14px;font-weight:600;background:#fff;color:#111;border-width:1.5px;border-radius:99px}
+.ask{display:flex;gap:8px;margin-top:10px}
+.ask button{width:auto;margin:0;padding:10px 16px}
+.cat{font-family:"Archivo Black",sans-serif;font-size:19px;margin:18px 0 0;display:flex;align-items:center;gap:10px}
+.cat:after{content:"";flex:1;height:2px;background:#111}
+.bar{position:sticky;bottom:10px;margin-top:16px;background:#111;color:#fff;border-radius:16px;padding:8px 8px 8px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px;box-shadow:0 10px 30px -10px #0008}
+.bar button{width:auto;margin:0;min-height:44px;background:#f2b134;color:#111;border-color:#f2b134}
+.line{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #eee}
+.qty{display:flex;align-items:center;gap:6px;flex:none}
+.qty button{width:40px;min-height:40px;margin:0;padding:0;background:#fff;color:#111;font-size:20px;line-height:1}
+.qty span{min-width:22px;text-align:center;font-weight:700}
+.total{display:flex;justify-content:space-between;font-weight:700;font-size:18px;padding:12px 0}
+.stars{display:flex;justify-content:center;gap:4px}
+.stars button{width:auto;margin:0;background:none;border:0;color:#ccc;font-size:40px;min-height:52px;padding:0 4px}
+.stars button.on{color:#f2b134}
+a.btn{display:block;text-align:center;text-decoration:none;font-weight:700;min-height:50px;line-height:46px;border-radius:14px;border:2.5px solid #111;background:#f2b134;color:#111;margin-top:10px}
 </style>
 </head>
 <body>
@@ -80,7 +105,47 @@ input{font:inherit;font-size:16px;width:100%;padding:12px;border:2px solid #bbb;
 <button id="tomenu2">See the menu</button>
 </section>
 
-<section id="menu" class="menu" hidden></section>
+<section id="menu" hidden>
+<div class="tabs" id="tabs"><button id="t-chat" class="on">Ask our menu</button><button id="t-list">Full menu</button></div>
+<div id="v-chat">
+<div class="msgs" id="msgs" aria-live="polite"></div>
+<div class="chips" id="chips"></div>
+<form class="ask" id="askf"><input id="askq" placeholder="e.g. something with chicken" autocomplete="off" aria-label="Ask our menu"><button id="askb">Send</button></form>
+</div>
+<div id="v-list" hidden></div>
+<p class="mute" id="counter" hidden style="margin-top:18px">Order at the counter. Show your code there if you have one.</p>
+<div class="bar" id="bar" hidden><span id="barT"></span><button id="toCart">View order</button></div>
+</section>
+
+<section id="cart" class="card" hidden>
+<h2>Your order</h2>
+<div id="lines"></div>
+<div class="total"><span>Total</span><span id="tot"></span></div>
+<label>Table number<input id="c-table" inputmode="numeric" maxlength="10"></label>
+<label>Member code (optional, for points)<input id="c-code" autocapitalize="characters" maxlength="20" placeholder="MARY-7K2Q"></label>
+<label>Notes for the kitchen (optional)<input id="c-note" maxlength="200" placeholder="e.g. less spicy"></label>
+<p class="err" id="cerr" role="alert"></p>
+<button id="place">Place order</button>
+<button class="alt" id="more">Add more</button>
+<p class="mute" style="margin-top:12px">Pay at the counter. Your order goes straight to our kitchen.</p>
+</section>
+
+<section id="placed" class="card" hidden>
+<h2 id="pl-h"></h2>
+<p id="pl-p"></p>
+<div id="fb">
+<h3 style="font-size:20px;margin:18px 0 8px;text-align:center">How was ordering today?</h3>
+<div class="stars" id="stars"></div>
+<div id="fb2" hidden>
+<p id="fbq" style="text-align:center;margin-top:10px"></p>
+<a class="btn" id="g" target="_blank" rel="noopener" hidden>Write a Google review</a>
+<label style="margin-top:14px">Anything you want to tell us privately?<textarea id="fbc" rows="2" maxlength="500"></textarea></label>
+<button id="fbs" class="alt">Send feedback</button>
+</div>
+</div>
+<p id="fbt" hidden style="text-align:center;font-weight:700;margin-top:12px">Salamat! Thanks for your feedback.</p>
+<button id="again" class="alt">Order more</button>
+</section>
 </div>
 
 <script>
@@ -95,30 +160,25 @@ window.LOAD=function(){return api('info',[new URLSearchParams(location.search).g
 </script>
 <script>
 var D=/*DATA*/null;
+var S={cart:{},chat:[],busy:false,order:null,rating:0,code:''};
 function $(id){return document.getElementById(id)}
-function show(id){['load','offer','form','done','member','menu'].forEach(function(x){$(x).hidden=x!==id});window.scrollTo(0,0)}
+function el(t,cls,txt){var e=document.createElement(t);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+function peso(n){return '₱'+Number(n).toLocaleString('en-PH')}
+function msg(x){return String((x&&x.message)||x||'Something went wrong. Please try again.').replace(/^(Exception|Error):\s*/,'')}
+function store(k,v){try{if(v==null)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+function show(id){['load','offer','form','done','member','menu','cart','placed'].forEach(function(x){$(x).hidden=x!==id});window.scrollTo(0,0)}
+function item(id){for(var i=0;i<D.menu.length;i++)if(D.menu[i].id===id)return D.menu[i];return null}
+
 (window.LOAD?LOAD():Promise.resolve(D)).then(function(d){
-  D=d;$('tag').textContent=D.tagline;$('nm').textContent=D.name;$('nm2').textContent=D.name;$('q').textContent=D.question;show('offer');
+  D=d;$('tag').textContent=D.tagline;$('nm').textContent=D.name;$('nm2').textContent=D.name;$('q').textContent=D.question;
+  S.code=store('vianang_code')||'';
+  show('offer');
 }).catch(function(){$('load').textContent='Sorry, we could not load the page. Please check your internet and try again.'});
+
 $('yes').onclick=function(){show('form');$('f-name').focus()};
-$('no').onclick=menu;$('tomenu').onclick=menu;$('tomenu2').onclick=menu;
+$('no').onclick=openMenu;$('tomenu').onclick=openMenu;$('tomenu2').onclick=openMenu;
 $('back').onclick=function(){show('offer')};
-function menu(){
-  var box=$('menu');box.textContent='';
-  var cats=[];D.menu.forEach(function(m){if(cats.indexOf(m.cat)<0)cats.push(m.cat)});
-  cats.forEach(function(c){
-    var h=document.createElement('h3');h.textContent=c;box.appendChild(h);
-    D.menu.filter(function(m){return m.cat===c}).forEach(function(m){
-      var r=document.createElement('div');r.className='row';
-      var l=document.createElement('div'),b=document.createElement('b'),s=document.createElement('span'),p=document.createElement('div');
-      b.textContent=m.item;s.textContent=m.details;p.className='p';p.textContent='₱'+m.price;
-      l.appendChild(b);if(m.details)l.appendChild(s);r.appendChild(l);r.appendChild(p);box.appendChild(r);
-    });
-  });
-  if(!D.menu.length){var e=document.createElement('p');e.textContent='Menu coming soon.';box.appendChild(e)}
-  var n=document.createElement('p');n.className='mute';n.style.marginTop='18px';n.textContent='Order at the counter. Show your code there if you have one.';box.appendChild(n);
-  show('menu');
-}
+
 $('form').addEventListener('submit',function(e){
   e.preventDefault();
   var data={name:$('f-name').value.trim(),phone:$('f-phone').value.trim(),email:$('f-email').value.trim(),birthday:$('f-bday').value,consent:$('f-ok').checked,table:D.table};
@@ -129,12 +189,118 @@ $('form').addEventListener('submit',function(e){
   google.script.run.withSuccessHandler(function(r){
     b.disabled=false;b.textContent='Get my code';
     if(r.existing){show('member');return}
+    S.code=r.code;store('vianang_code',r.code);
     $('hi').textContent='Welcome, '+r.first+'!';$('rw').textContent=r.reward;$('cd').textContent=r.code;$('ex').textContent=r.expires;$('pt').textContent=r.points;
+    $('tomenu').textContent=D.ordering?'Start ordering':'See the menu';
     show('done');
   }).withFailureHandler(function(x){
-    b.disabled=false;b.textContent='Get my code';err.textContent=String((x&&x.message)||'Something went wrong. Please try again.').replace(/^(Exception|Error):\s*/,'');
+    b.disabled=false;b.textContent='Get my code';err.textContent=msg(x);
   }).join(data);
 });
+
+/* ----- menu, chat and cart ----- */
+function openMenu(){
+  if(!S.chat.length)S.chat.push({r:'a',t:'Hi! Tell me what you feel like eating, your budget, or anything you don\'t eat, and I\'ll show you what\'s good today.',ids:[]});
+  $('tabs').hidden=false;$('counter').hidden=D.ordering;
+  renderChat();renderList();renderBar();show('menu');
+}
+$('t-chat').onclick=function(){tab('chat')};$('t-list').onclick=function(){tab('list')};
+function tab(w){$('t-chat').className=w==='chat'?'on':'';$('t-list').className=w==='list'?'on':'';$('v-chat').hidden=w!=='chat';$('v-list').hidden=w!=='list'}
+
+function dish(m){
+  var d=el('div','dish'),l=el('div');l.appendChild(el('b',null,m.item+' · '+peso(m.price)));if(m.details)l.appendChild(el('small',null,m.details));d.appendChild(l);
+  if(D.ordering){var q=S.cart[m.id]||0,b=el('button',q?'in':'',q?'Added ×'+q:'Add');b.type='button';b.onclick=function(){S.cart[m.id]=(S.cart[m.id]||0)+1;renderChat(true);renderList();renderBar()};d.appendChild(b)}
+  return d;
+}
+function renderChat(keep){
+  var box=$('msgs'),y=window.scrollY;box.textContent='';
+  S.chat.forEach(function(c){var b=el('div','m '+(c.r==='u'?'u':'a'),c.t);(c.ids||[]).forEach(function(id){var m=item(id);if(m)b.appendChild(dish(m))});box.appendChild(b)});
+  if(S.busy)box.appendChild(el('div','m a','Looking at the menu…'));
+  var ch=$('chips');ch.textContent='';
+  ['Something spicy','Under ₱100','Chicken','Something crispy','Add-ons & sauces','Most filling?'].forEach(function(t){var b=el('button',null,t);b.type='button';b.onclick=function(){ask(t)};ch.appendChild(b)});
+  $('askb').disabled=S.busy;
+  if(keep)window.scrollTo(0,y);
+}
+function renderList(){
+  var box=$('v-list');box.textContent='';var cats=[];
+  D.menu.forEach(function(m){if(cats.indexOf(m.cat)<0)cats.push(m.cat)});
+  cats.forEach(function(c){box.appendChild(el('div','cat',c));D.menu.forEach(function(m){if(m.cat===c)box.appendChild(dish(m))})});
+  if(!D.menu.length)box.appendChild(el('p',null,'Menu coming soon.'));
+}
+function count(){var n=0,t=0;Object.keys(S.cart).forEach(function(k){var m=item(k);if(!m){delete S.cart[k];return}n+=S.cart[k];t+=S.cart[k]*m.price});return {n:n,t:t}}
+function renderBar(){var c=count();$('bar').hidden=!D.ordering||!c.n;$('barT').textContent=c.n+' item'+(c.n>1?'s':'')+' · '+peso(c.t)}
+
+$('askf').addEventListener('submit',function(e){e.preventDefault();ask($('askq').value)});
+function ask(q){
+  q=String(q||'').trim();if(!q||S.busy)return;$('askq').value='';
+  S.chat.push({r:'u',t:q});S.busy=true;renderChat();
+  var hist=S.chat.filter(function(c){return c.t}).map(function(c){return {r:c.r,t:c.t}});
+  var finish=function(a){S.busy=false;S.chat.push(a);renderChat();var ms=$('msgs').lastChild;if(ms&&ms.scrollIntoView)ms.scrollIntoView({block:'nearest'})};
+  google.script.run.withSuccessHandler(function(r){finish(r&&!r.fallback&&r.reply?{r:'a',t:r.reply,ids:r.ids||[]}:local(q))})
+    .withFailureHandler(function(){finish(local(q))}).chat(hist,D.table);
+}
+function local(q){
+  var w=q.toLowerCase(),keys=[];
+  var syn={spicy:'chili',hot:'chili',anghang:'chili',crisp:'crispy',filling:'filling',busog:'filling',hungry:'filling',sauce:'sauce',extra:'sauce',addon:'add',egg:'egg',itlog:'egg',manok:'chicken',baboy:'pork',sausage:'sausage',lumpia:'shanghai',cheap:'',budget:''};
+  Object.keys(syn).forEach(function(k){if(w.indexOf(k)>=0&&syn[k])keys.push(syn[k])});
+  w.split(/[^a-z0-9]+/).forEach(function(t){if(t.length>2)keys.push(t)});
+  var num=+(w.match(/\d{2,4}/)||[])[0]||(/cheap|budget|tipid/.test(w)?100:0);
+  var pool=D.menu.filter(function(m){return !num||m.price<=num});
+  var scored=pool.map(function(m){var hay=(m.item+' '+m.details+' '+m.cat).toLowerCase();var s=0;keys.forEach(function(k){if(hay.indexOf(k)>=0)s++});return [m,s]}).filter(function(x){return x[1]>0}).sort(function(a,b){return b[1]-a[1]});
+  var picks=(scored.length?scored.map(function(x){return x[0]}):pool).slice(0,4);
+  return {r:'a',t:scored.length?('Here\'s what fits'+(num?' under '+peso(num):'')+':'):(pool.length?'Here are some of our dishes:':'Sorry, nothing on the menu matches that.'),ids:picks.map(function(m){return m.id})};
+}
+
+$('toCart').onclick=openCart;$('more').onclick=function(){renderChat();renderList();renderBar();show('menu')};
+function openCart(){
+  var box=$('lines');box.textContent='';
+  Object.keys(S.cart).forEach(function(id){
+    var m=item(id);if(!m)return;
+    var r=el('div','line'),l=el('div');l.appendChild(el('b',null,m.item));l.appendChild(el('div','mute',peso(m.price)+' each'));r.appendChild(l);
+    var q=el('div','qty'),minus=el('button',null,'−'),n=el('span',null,String(S.cart[id])),plus=el('button',null,'+');
+    minus.type=plus.type='button';minus.setAttribute('aria-label','One less '+m.item);plus.setAttribute('aria-label','One more '+m.item);
+    minus.onclick=function(){S.cart[id]--;if(S.cart[id]<1)delete S.cart[id];count().n?openCart():(renderBar(),show('menu'))};
+    plus.onclick=function(){if(S.cart[id]<20)S.cart[id]++;openCart()};
+    q.appendChild(minus);q.appendChild(n);q.appendChild(plus);r.appendChild(q);box.appendChild(r);
+  });
+  $('tot').textContent=peso(count().t);
+  if(D.table&&!$('c-table').value)$('c-table').value=D.table;
+  if(S.code&&!$('c-code').value)$('c-code').value=S.code;
+  $('cerr').textContent='';show('cart');
+}
+$('place').onclick=function(){
+  var items=Object.keys(S.cart).map(function(id){return {id:id,qty:S.cart[id]}});
+  var table=$('c-table').value.trim();
+  if(!table){$('cerr').textContent='Please enter your table number.';$('c-table').focus();return}
+  var b=$('place');b.disabled=true;b.textContent='Sending to the kitchen…';$('cerr').textContent='';
+  google.script.run.withSuccessHandler(function(r){
+    b.disabled=false;b.textContent='Place order';
+    S.order=r;S.cart={};S.rating=0;
+    $('pl-h').textContent='Order #'+r.no+' is in!';
+    $('pl-p').textContent='We\'re preparing it now for table '+r.table+'. Total '+peso(r.total)+', pay at the counter.'+(r.member?' Your points will be added when it\'s served.':'');
+    $('fb').hidden=false;$('fb2').hidden=true;$('fbt').hidden=true;$('fbc').value='';stars();show('placed');
+  }).withFailureHandler(function(x){b.disabled=false;b.textContent='Place order';$('cerr').textContent=msg(x)})
+    .order({table:table,items:items,code:$('c-code').value.trim(),note:$('c-note').value.trim()});
+};
+
+/* ----- feedback and Google review ----- */
+function stars(){
+  var box=$('stars');box.textContent='';
+  [1,2,3,4,5].forEach(function(i){var b=el('button',i<=S.rating?'on':'','★');b.type='button';b.setAttribute('aria-label',i+' star'+(i>1?'s':''));b.onclick=function(){S.rating=i;stars();rated()};box.appendChild(b)});
+}
+function rated(){
+  $('fb2').hidden=false;
+  $('fbq').textContent=(S.rating>=4?'So glad you liked it! ':'Thanks for being honest. ')+(D.review?'Would you share your experience on Google? It really helps us.':'');
+  var g=$('g');if(D.review){g.href=D.review;g.hidden=false}else g.hidden=true;
+}
+$('fbs').onclick=function(){
+  var b=$('fbs');b.disabled=true;
+  google.script.run.withSuccessHandler(function(){b.disabled=false;$('fb').hidden=true;$('fbt').hidden=false})
+    .withFailureHandler(function(){b.disabled=false;$('fb').hidden=true;$('fbt').hidden=false})
+    .feedback({no:S.order&&S.order.no,rating:S.rating,comment:$('fbc').value.trim(),table:S.order&&S.order.table});
+};
+$('g').addEventListener('click',function(){if(S.rating&&$('fbt').hidden)$('fbs').click()});
+$('again').onclick=function(){$('c-note').value='';renderChat();renderList();renderBar();show('menu')};
 </script>
 </body>
 </html>

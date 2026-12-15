@@ -41,6 +41,14 @@ dt{color:#666}dd{margin:0;overflow-wrap:anywhere}
 .note .fc{font:700 22px ui-monospace,Menlo,monospace;display:block;margin:4px 0}
 .mute{color:#555;font-size:14px}
 [hidden]{display:none!important}
+.ord{border-top:1px solid #e5e5e5;padding:12px 0;display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap}
+.ord:first-of-type{border-top:0}
+.ord b.no{font:20px/1.1 "Archivo Black",sans-serif}
+.ord .it{font-size:16px;margin:4px 0}
+.ord .nt{background:#fff7e0;border-radius:8px;padding:2px 8px;font-size:14px;display:inline-block}
+.new{animation:flash 1.2s 2}
+@keyframes flash{50%{background:#fff7e0}}
+@media (prefers-reduced-motion:reduce){.new{animation:none}}
 </style>
 </head>
 <body>
@@ -57,6 +65,7 @@ dt{color:#666}dd{margin:0;overflow-wrap:anywhere}
 
 <div id="app" hidden>
 <div class="stats"><div><b id="s1">0</b><span>joined today</span></div><div><b id="s2">0</b><span>codes redeemed</span></div><div><b id="s3">0</b><span>visits recorded</span></div></div>
+<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><h2>Kitchen orders</h2><span class="mute" id="oinfo"></span></div><div id="orders"><p class="mute">Loading…</p></div></div>
 <form id="find" class="card" novalidate>
 <h2>Find a customer</h2>
 <p class="mute">Type their code, mobile number or name.</p>
@@ -79,7 +88,7 @@ var google={script:{run:runner()}};
 window.LOAD=function(){return api('info',[new URLSearchParams(location.search).get('table')||''])};
 </script>
 <script>
-var D=/*DATA*/null,PIN='',last='';
+var D=/*DATA*/null,PIN='',last='',OT=null,SEEN={};
 function $(id){return document.getElementById(id)}
 function el(t,cls,txt){var e=document.createElement(t);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
 function msg(x){return String((x&&x.message)||x||'Something went wrong.').replace(/^(Exception|Error):\s*/,'')}
@@ -89,10 +98,10 @@ function run(fn,args,ok,bad){var r=google.script.run.withSuccessHandler(ok).with
 $('login').addEventListener('submit',function(e){
   e.preventDefault();var p=$('pin').value.trim();if(!p)return;
   $('lerr').textContent='Checking…';
-  google.script.run.withSuccessHandler(function(r){PIN=p;$('lerr').textContent='';$('pin').value='';$('login').hidden=true;$('app').hidden=false;stats(r.today);$('q').focus()})
+  google.script.run.withSuccessHandler(function(r){PIN=p;$('lerr').textContent='';$('pin').value='';$('login').hidden=true;$('app').hidden=false;stats(r.today);loadOrders();OT=setInterval(loadOrders,15000)})
     .withFailureHandler(function(x){$('lerr').textContent=msg(x)}).staffLogin(p);
 });
-$('lock').onclick=function(){PIN='';$('out').textContent='';$('app').hidden=true;$('login').hidden=false;$('pin').focus()};
+$('lock').onclick=function(){clearInterval(OT);PIN='';$('out').textContent='';$('app').hidden=true;$('login').hidden=false;$('pin').focus()};
 function stats(t){if(!t)return;$('s1').textContent=t.joined;$('s2').textContent=t.redeemed;$('s3').textContent=t.visits}
 function bump(k){$(k).textContent=+$(k).textContent+1}
 
@@ -148,6 +157,29 @@ function card(c,note){
     box.appendChild(row);
   });
   return box;
+}
+function loadOrders(){
+  if(!PIN)return;
+  run('staffOrders',[],function(r){
+    var box=$('orders');box.textContent='';
+    $('oinfo').textContent=r.open.length+' waiting · '+r.doneToday+' done today';
+    if(!r.open.length)box.appendChild(el('p','mute','No orders waiting.'));
+    r.open.forEach(function(o){
+      var row=el('div','ord'+(SEEN[o.no]?'':' new')),l=el('div');SEEN[o.no]=1;
+      l.appendChild(el('b','no','#'+o.no+' · Table '+o.table));l.appendChild(el('span','mute',' '+o.time));
+      l.appendChild(el('div','it',o.items));
+      l.appendChild(el('div','mute','₱'+o.total+(o.member?' · Member: '+o.member:'')));
+      if(o.note)l.appendChild(el('div','nt','Note: '+o.note));
+      row.appendChild(l);
+      var b=el('button','ok','Done'),armed=false,t;
+      b.onclick=function(){
+        if(!armed){armed=true;b.textContent='Tap again';b.className='warn';t=setTimeout(function(){armed=false;b.textContent='Done';b.className='ok'},4000);return}
+        clearTimeout(t);b.disabled=true;b.textContent='Saving…';
+        run('staffOrderDone',[o.no],function(res){if(res.added)bump('s3');loadOrders()},function(m){b.disabled=false;b.textContent='Done';b.className='ok';alertIn(row,m)});
+      };
+      row.appendChild(b);box.appendChild(row);
+    });
+  },function(m){$('oinfo').textContent=m});
 }
 function alertIn(row,m){var p=el('p','err',m);row.appendChild(p)}
 </script>

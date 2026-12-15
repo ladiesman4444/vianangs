@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html>
+<head>
+<base target="_top">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vianang's staff</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#f2f1ef;color:#111;font:16px/1.5 Figtree,system-ui,sans-serif}
+.chk{height:14px;background:repeating-conic-gradient(#111 0 25%,#fff 0 50%) 0 0/14px 14px}
+header{background:#111;color:#fff;padding:16px 18px}
+header div{max-width:720px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+h1,h2{font-family:"Archivo Black",Impact,sans-serif;font-weight:400;line-height:1.05;margin:0}
+h1{font-size:24px}h2{font-size:22px}
+.wrap{max-width:720px;margin:auto;padding:18px 16px 50px}
+.card{background:#fff;border:2px solid #111;border-radius:18px;padding:18px;margin-bottom:16px}
+button{font:inherit;font-weight:700;min-height:48px;border-radius:12px;border:2px solid #111;background:#111;color:#fff;cursor:pointer;padding:8px 16px}
+button.alt{background:#fff;color:#111}
+button.ok{background:#1f7a4d;border-color:#1f7a4d}
+button.warn{background:#c8261b;border-color:#c8261b}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible,input:focus-visible{outline:3px solid #f2b134;outline-offset:2px}
+input{font:inherit;font-size:16px;width:100%;padding:12px;border:2px solid #bbb;border-radius:12px;background:#fff;color:#111}
+.line{display:flex;gap:8px}.line input{flex:1}
+.err{color:#c8261b;font-weight:600;margin:8px 0 0;min-height:1.4em}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:16px}
+.stats div{background:#fff;border-radius:14px;padding:12px;border:2px solid #111}
+.stats b{display:block;font:28px/1 "Archivo Black",sans-serif}.stats span{font-size:13px;color:#555}
+dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;margin:10px 0 14px;font-size:15px}
+dt{color:#666}dd{margin:0;overflow-wrap:anywhere}
+.pts{font:30px/1 "Archivo Black",sans-serif}
+.code{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;border-top:1px solid #e5e5e5;padding:10px 0}
+.code b{font-family:ui-monospace,Menlo,monospace;font-size:17px}
+.code small{display:block;color:#555}
+.tag{font-size:12px;font-weight:700;padding:2px 9px;border-radius:99px;margin-left:6px;vertical-align:middle;font-family:Figtree,sans-serif}
+.Active{background:#1f7a4d;color:#fff}.Used{background:#ddd}.Expired{background:#c8261b;color:#fff}
+.hit{background:#fff7e0;margin:0 -8px;padding:10px 8px;border-radius:10px}
+.note{background:#1f7a4d;color:#fff;border-radius:14px;padding:14px;margin-bottom:12px}
+.note .fc{font:700 22px ui-monospace,Menlo,monospace;display:block;margin:4px 0}
+.mute{color:#555;font-size:14px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="chk"></div>
+<header><div><h1 id="nm"></h1><span id="who">Staff screen</span></div></header>
+<div class="wrap">
+
+<form id="login" class="card" novalidate>
+<h2>Enter staff PIN</h2>
+<p class="mute">Ask the owner for the PIN. It's set in the Settings tab of the sheet.</p>
+<div class="line"><input id="pin" type="password" inputmode="numeric" autocomplete="off" aria-label="PIN"><button>Open</button></div>
+<p class="err" id="lerr" role="alert"></p>
+</form>
+
+<div id="app" hidden>
+<div class="stats"><div><b id="s1">0</b><span>joined today</span></div><div><b id="s2">0</b><span>codes redeemed</span></div><div><b id="s3">0</b><span>visits recorded</span></div></div>
+<form id="find" class="card" novalidate>
+<h2>Find a customer</h2>
+<p class="mute">Type their code, mobile number or name.</p>
+<div class="line"><input id="q" autocomplete="off" autocapitalize="characters" placeholder="MARY-7K2Q or 0917…" aria-label="Search"><button>Find</button></div>
+<p class="err" id="ferr" role="alert"></p>
+</form>
+<div id="out"></div>
+<button class="alt" id="lock" style="width:100%">Lock staff screen</button>
+</div>
+</div>
+
+<script>
+var API='https://script.google.com/macros/s/AKfycbxVTcm93MUZJvV9_aTBUDmu4kMiifEeXg8npopNkErRamXToNOI5M8Bt3XzoRe3sR-4/exec';
+function api(fn,args){return fetch(API,{method:'POST',credentials:'omit',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({fn:fn,args:args||[]})}).then(function(r){return r.json()}).then(function(j){if(!j.ok)throw new Error(j.error);return j.data})}
+function runner(ok,bad){return new Proxy({},{get:function(_,k){
+  if(k==='withSuccessHandler')return function(f){return runner(f,bad)};
+  if(k==='withFailureHandler')return function(f){return runner(ok,f)};
+  return function(){var a=[].slice.call(arguments);api(k,a).then(function(d){if(ok)ok(d)},function(e){if(bad)bad(e)})}}})}
+var google={script:{run:runner()}};
+window.LOAD=function(){return api('info',[new URLSearchParams(location.search).get('table')||''])};
+</script>
+<script>
+var D=/*DATA*/null,PIN='',last='';
+function $(id){return document.getElementById(id)}
+function el(t,cls,txt){var e=document.createElement(t);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+function msg(x){return String((x&&x.message)||x||'Something went wrong.').replace(/^(Exception|Error):\s*/,'')}
+function run(fn,args,ok,bad){var r=google.script.run.withSuccessHandler(ok).withFailureHandler(function(x){bad(msg(x))});r[fn].apply(r,[PIN].concat(args))}
+(window.LOAD?LOAD():Promise.resolve(D)).then(function(d){D=d;$('nm').textContent=D.name}).catch(function(){});
+
+$('login').addEventListener('submit',function(e){
+  e.preventDefault();var p=$('pin').value.trim();if(!p)return;
+  $('lerr').textContent='Checking…';
+  google.script.run.withSuccessHandler(function(r){PIN=p;$('lerr').textContent='';$('pin').value='';$('login').hidden=true;$('app').hidden=false;stats(r.today);$('q').focus()})
+    .withFailureHandler(function(x){$('lerr').textContent=msg(x)}).staffLogin(p);
+});
+$('lock').onclick=function(){PIN='';$('out').textContent='';$('app').hidden=true;$('login').hidden=false;$('pin').focus()};
+function stats(t){if(!t)return;$('s1').textContent=t.joined;$('s2').textContent=t.redeemed;$('s3').textContent=t.visits}
+function bump(k){$(k).textContent=+$(k).textContent+1}
+
+$('find').addEventListener('submit',function(e){
+  e.preventDefault();var q=$('q').value.trim();if(!q)return;last=q;
+  $('ferr').textContent='Searching…';
+  run('staffFind',[q],function(list){
+    $('ferr').textContent=list.length?'':'No customer found for “'+q+'”.';
+    var out=$('out');out.textContent='';list.forEach(function(c){out.appendChild(card(c,null))});
+  },function(m){$('ferr').textContent=m});
+});
+
+function card(c,note){
+  var box=el('div','card');box.dataset.id=c.id;
+  if(note)box.appendChild(note);
+  var top=el('div');top.style.cssText='display:flex;justify-content:space-between;gap:12px;align-items:flex-start';
+  var l=el('div');l.appendChild(el('h2',null,c.name));l.appendChild(el('div','mute',c.phone));
+  var r=el('div');r.style.textAlign='right';r.appendChild(el('div','pts',String(c.points)));r.appendChild(el('div','mute','points'));
+  top.appendChild(l);top.appendChild(r);box.appendChild(top);
+  var dl=el('dl');[['Birthday',c.birthday],['Visits',String(c.visits)],['Last visit',c.last||'—'],['Joined',c.joined],['Email',c.email]].forEach(function(p){dl.appendChild(el('dt',null,p[0]));dl.appendChild(el('dd',null,p[1]))});
+  box.appendChild(dl);
+
+  var v=el('form');v.noValidate=true;v.appendChild(el('b',null,'Record this visit'));
+  var vl=el('div','line'),vi=el('input');vi.type='number';vi.inputMode='numeric';vi.min='1';vi.placeholder='Amount spent, ₱';vi.setAttribute('aria-label','Amount spent');
+  var vb=el('button',null,'Add points');vl.appendChild(vi);vl.appendChild(vb);v.appendChild(vl);var ve=el('p','err');v.appendChild(ve);
+  v.addEventListener('submit',function(e){e.preventDefault();if(!vi.value)return;vb.disabled=true;ve.textContent='Saving…';
+    run('staffVisit',[c.id,vi.value],function(res){bump('s3');var n=el('div','note');n.appendChild(el('b',null,'+'+res.added+' points added.'));box.replaceWith(card(res.customer,n))},
+      function(m){vb.disabled=false;ve.textContent=m})});
+  box.appendChild(v);
+
+  var h=el('b',null,'Codes');h.style.display='block';h.style.marginTop='6px';box.appendChild(h);
+  if(!c.codes.length)box.appendChild(el('p','mute','No codes.'));
+  var q=last.toUpperCase().replace(/\s/g,'');
+  c.codes.forEach(function(k){
+    var row=el('div','code'+(k.code===q?' hit':''));var info=el('div');
+    var b=el('b',null,k.code);b.appendChild(el('span','tag '+k.status,k.status));info.appendChild(b);
+    info.appendChild(el('small',null,k.reward+' · '+(k.status==='Used'?'used ':k.status==='Expired'?'expired ':'until ')+k.when));
+    row.appendChild(info);
+    if(k.status==='Active'){
+      var btn=el('button','ok','Redeem'),armed=false,t;
+      btn.onclick=function(){
+        if(!armed){armed=true;btn.textContent='Tap again to confirm';btn.className='warn';t=setTimeout(function(){armed=false;btn.textContent='Redeem';btn.className='ok'},4000);return}
+        clearTimeout(t);btn.disabled=true;btn.textContent='Redeeming…';
+        run('staffRedeem',[k.code],function(res){
+          bump('s2');var n=el('div','note');
+          n.appendChild(el('b',null,'Redeemed: '+res.reward+'. +'+res.bonus+' points.'));
+          if(res.friend){n.appendChild(el('div',null,'Tell the guest about their bring-a-friend offer ('+res.friend.reward+'). Their code:'));n.appendChild(el('span','fc',res.friend.code));n.appendChild(el('small',null,'Valid until '+res.friend.expires))}
+          box.replaceWith(card(res.customer,n));
+        },function(m){btn.disabled=false;btn.textContent='Redeem';btn.className='ok';alertIn(row,m)});
+      };
+      row.appendChild(btn);
+    }
+    box.appendChild(row);
+  });
+  return box;
+}
+function alertIn(row,m){var p=el('p','err',m);row.appendChild(p)}
+</script>
+</body>
+</html>
